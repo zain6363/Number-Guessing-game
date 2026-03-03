@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+</head>
+<body>
+
+<center>
+    <h2>Number Guessing Game</h2>
+
+    <select id="mode" onchange="changeMode()">
+        <option value="easy">Easy (1 - 50)</option>
+        <option value="medium" selected>Medium (1 - 100)</option>
+        <option value="hard">Hard (1 - 500)</option>
+    </select>
+
+    <br><br>
+
+    <input type="number" id="num">
+    <button onclick="guess()">Guess</button>
+    <button onclick="reset()">Reset</button>
+
+    <p id="msg"></p>
+</center>
+
+<script>
+
+let max = document.getElementById("mode").value;
+let random = Math.floor(Math.random() * max) + 1;
+let count = 0;
+
+document.getElementById("msg").innerHTML =
+"Guess number between 1 and " + max;
+
+function changeMode() {
+
+    let mode = document.getElementById("mode").value;
+
+    if (mode == "easy") {
+        max = 50;
+    }
+    else if (mode == "medium") {
+        max = 100;
+    }
+    else {
+        max = 500;
+    }
+
+    reset();
+}
+
+function guess() {
+
+    let user = document.getElementById("num").value;
+
+    if (user == "" || user < 1 || user > max) {
+        document.getElementById("msg").innerHTML =
+        "Enter number between 1 and " + max;
+    }
+    else {
+
+        count = count + 1;
+
+        if (count >= 5) {
+            document.getElementById("msg").innerHTML =
+            "Game Over! Number was " + random;
+        }
+        else {
+
+            if (user == random) {
+                document.getElementById("msg").innerHTML =
+                "Correct! You win!";
+            }
+            else if (user > random) {
+                document.getElementById("msg").innerHTML =
+                "Too High!";
+            }
+            else {
+                document.getElementById("msg").innerHTML =
+                "Too Low!";
+            }
+
+        }
+    }
+}
+
+function reset() {
+
+    random = Math.floor(Math.random() * max) + 1;
+    count = 0;
+
+    document.getElementById("num").value = "";
+    document.getElementById("msg").innerHTML =
+    "Guess number between 1 and " + max;
+}
+
+</script>
+
+</body>
+</html>
